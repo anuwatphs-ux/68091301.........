@@ -1,0 +1,243 @@
+body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; 
+        }
+
+        /* =========================================
+           สไตล์สำหรับ แถบนำทาง (Navbar) ด้านบน
+           ========================================= */
+        .custom-navbar {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            /* ปรับ Navbar ให้เป็นกระจกแบบสวยงาม */
+            background-color: rgba(10, 10, 10, 0.6); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff7b00; 
+            z-index: 1000; 
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            width: 100%; 
+            padding: 0 40px; 
+        }
+
+        .logo {
+            color: #ff9d00; 
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(255, 157, 0, 0.8); 
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-menus {
+            display: flex;
+            gap: 30px; 
+        }
+
+        .nav-menus a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menus a:hover {
+            color: #ff9d00;
+            text-shadow: 0 0 8px rgba(255, 157, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           พื้นหลัง และ กล่องฟอร์ม
+           ========================================= */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1; 
+            object-fit: cover; 
+            filter: brightness(0.4); 
+        }
+
+        .glass-form {
+            background: rgba(20, 25, 30, 0.4); /* สีเข้มขึ้นนิดให้ตัวหนังสือชัด */
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); 
+            padding: 40px;
+            border-radius: 20px; 
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); 
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.3); /* แสงตกกระทบด้านบน */
+        }
+
+        /* Animation ลอยขึ้นมาตอนเปิดหน้าเว็บ */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           ตกแต่ง Input และ Icon
+           ========================================= */
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+        }
+
+        /* กล่องไอคอนด้านหน้า Input */
+        .custom-icon-bg {
+            background-color: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-right: none !important;
+            color: white;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(0, 0, 0, 0.3) !important; 
+            color: white !important; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: none; /* เอาเส้นซ้ายออกให้กลืนกับไอคอน */
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease; 
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* เวลาคลิกกรอกข้อมูลให้เรืองแสง */
+        .input-group:focus-within .custom-icon-bg,
+        .input-group:focus-within .form-control,
+        .input-group:focus-within .form-select {
+            border-color: rgba(0, 255, 255, 0.6) !important;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        .form-check-input:checked {
+            background-color: rgb(0, 255, 255);
+            border-color: rgb(0, 255, 255);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        /* =========================================
+           ปุ่มกด (Buttons)
+           ========================================= */
+        .btn-group-custom .btn {
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 195, 255, 0.4);
+        }
+
+        .btn-danger-gradient {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px); 
+            filter: brightness(1.15); 
+        }
+
+        /* =========================================
+           ปุ่มควบคุมวิดีโอ (Video Controls)
+           ========================================= */
+        .video-controls {
+            position: fixed;
+            bottom: 30px; 
+            left: 50%;
+            transform: translateX(-50%); 
+            display: flex;
+            gap: 15px; 
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .btn-control {
+            background-color: transparent; 
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 25px; 
+            cursor: pointer;
+            border: none; 
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-play {
+            color: #ffd700; 
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-stop {
+            color: #ff4b2b; 
+            text-shadow: 0 0 8px rgba(255, 75, 43, 0.5);
+        }
+
+        .btn-play:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 1);
+        }
+        
+        .btn-stop:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 15px rgba(255, 75, 43, 1);
+        }
